@@ -22,9 +22,9 @@ Source: [FloodTriage](https://github.com/Rebootroma/flood-vulnerability) · [Squ
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg"><img src="assets/skyline-light.svg" width="100%" alt="A year of contributions as a 3D skyline, with a pixel fox running past and jumping for stars"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg"><img src="assets/skyline-light.svg" width="100%" alt="A year of contributions as a pixel city, with one building for each active day"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="410" alt="Contribution totals and streaks"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" width="410" alt="Most used languages in public repositories"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="Contributions in the last 30 days, active days and longest streak"></picture>
 
 </div>
 
@@ -38,8 +38,8 @@ Source: [FloodTriage](https://github.com/Rebootroma/flood-vulnerability) · [Squ
 
 ## Background
 
-<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg"><img src="assets/journey-light.svg" width="410" align="left" alt="My journey: research at UTSA, NeuralSeek, AI4ALL Ignite, UT System and LabOpen, then Break Through Tech AI, Hilcorp and graduation in May 2028"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/achievements-dark.svg"><img src="assets/achievements-light.svg" width="410" alt="Achievements: 1st Place Goldman Sachs Track at HackRice 15, Overall 1st Place at UTSA MLH Hackathon, Best Use of ElevenLabs at RowdyHacks XII, Capital One Product Summit Fellow, Selected Presenter at the AI4ALL Ignite Student Symposium"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg"><img src="assets/toolbox-light.svg" width="410" alt="Tools: Python, TypeScript, JavaScript, Java, React, Next.js, FastAPI, Supabase, Postgres, PyTorch, scikit-learn, OpenCV, Three.js, Docker, Vercel, Figma"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg"><img src="assets/timeline-light.svg" width="410" alt="Timeline: UT System internship, undergraduate research, Break Through Tech AI, Hilcorp internship, graduation in Spring 2028"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg"><img src="assets/toolbox-light.svg" width="410" alt="Tools: Python, TypeScript, JavaScript, Java, React, Next.js, FastAPI, Supabase, Postgres, PyTorch, scikit-learn, OpenCV, Three.js, Docker, Vercel, Figma"></picture>
-
-</div>
+<br clear="all">

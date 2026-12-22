@@ -6,7 +6,7 @@
 import datetime as dt, html, json, math, os, pathlib, re, sys, urllib.request
 
 USER = "Shreesh-22"
-HIDDEN = {USER, "MonsterMunch"}  # repositories left out of the languages and recent commits
+HIDDEN = {USER, "MonsterMunch"}  # repositories left out of recent commits
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 G = json.loads((OUT / "src/glyphs.json").read_text())
@@ -14,21 +14,33 @@ G = json.loads((OUT / "src/glyphs.json").read_text())
 THEMES = {
     "dark": dict(panel="#0c1d29", edge="#1f3f51", text="#eef6f4", muted="#9fbac0", accent="#45bfae", star="#ffc24b",
                  track="#17323f", flat="#142c39", ramp=["#1d6672", "#2a9d8f", "#ef9f45", "#f5752f"],
-                 sky=["#07131f", "#17475f"], hills=["#1c5468", "#174354", "#0f3029"], pine="#0a231f", orb="#fdf0cf", fleck="#d5ecef"),
+                 sky=["#07131f", "#17475f"], hills=["#1c5468", "#174354", "#0f3029"], pine="#0a231f", orb="#fdf0cf", lot="#174035", road="#0a1a22", sign="#d9ebe6", fleck="#d5ecef"),
     "light": dict(panel="#f7fbfa", edge="#cde1de", text="#12303b", muted="#4c6a72", accent="#13756c", star="#e8a01c",
                   track="#dcebe8", flat="#d5e6e3", ramp=["#93d0c8", "#3fa99c", "#f2a24e", "#e0621a"],
-                  sky=["#bfe4ef", "#fdeccd"], hills=["#a5d3d3", "#7dbdb5", "#4f9a80"], pine="#2f7561", orb="#ffc65c", fleck="#ffffff"),
+                  sky=["#bfe4ef", "#fdeccd"], hills=["#a5d3d3", "#7dbdb5", "#4f9a80"], pine="#2f7561", orb="#ffc65c", lot="#66ab90", road="#3d5560", sign="#0f2f2a", fleck="#ffffff"),
 }
-FOX = {"O": "#f58233", "o": "#cf5f1f", "W": "#fff4e2", "K": "#2b1530", "V": "#1fa897", "v": "#147a6e"}
+FOX = {"O": "#f58233", "o": "#cf5f1f", "W": "#fff4e2", "K": "#2b1530", "V": "#1fa897", "v": "#147a6e",
+       "G": "#f2b134", "Y": "#fff0bf", "D": "#a8571c", "T": "#1fa897"}
+JOURNEY_H, ACH_H = 850, 424  # beside each other: achievements plus toolbox are as tall as the journey
 
 # ---------- content that is written by hand ----------
 LINES = ["Computer science at UTSA, class of 2028", "Studying how people learn how AI works",
          "AI, software and product, start to finish", "6+ hackathons and counting"]
-TIMELINE = [("Fall 2026", "Critical IT Initiatives Intern", "The University of Texas System", 0),
-            ("Now", "Undergraduate researcher", "Educational AI", 1),
-            ("Jan 2027", "Break Through Tech AI", "January 2027 cohort", 2),
-            ("Summer 2027", "Land Systems Technology Intern", "Hilcorp", 2),
-            ("Spring 2028", "Computer Science graduate", "UTSA Honors College", 2)]
+# title, organization, dates as shown, first month, last month ("" = open-ended), tile initials
+JOURNEY = [("Undergraduate Research Assistant", "UTSA", "May – Jul 2025", "2025-05", "2025-07", "UTSA"),
+           ("Software & Data Engineering Intern", "NeuralSeek", "Aug – Dec 2025", "2025-08", "2025-12", "NS"),
+           ("AI/ML Research Fellow", "AI4ALL Ignite", "Jun – Nov 2026", "2026-06", "2026-11", "AI4"),
+           ("Undergraduate Research Assistant", "UTSA", "", "", "", "UTSA"),
+           ("Co-Founder & Developer", "LabOpen", "Since 2026", "", "", "LO"),
+           ("Critical IT Initiatives Intern", "Office of the CIO, UT System", "Oct – Dec 2026", "2026-10", "2026-12", "UT"),
+           ("AI Fellow", "Break Through Tech AI", "Jan – Jun 2027", "2027-01", "2027-06", "BTT"),
+           ("Information Technology Intern", "Hilcorp", "May – Aug 2027", "2027-05", "2027-08", "HIL"),
+           ("B.S. Computer Science", "UTSA Honors College, Data Science Track", "Minor in Business, expected May 2028", "2028-05", "2028-05", "UTSA")]
+ACHIEVEMENTS = [("trophy", "1st Place, Goldman Sachs Track", "HackRice 15", "goldmansachs"),
+                ("trophy", "Overall 1st Place", "UTSA MLH Hackathon", "majorleaguehacking"),
+                ("medal", "Best Use of ElevenLabs", "RowdyHacks XII", "elevenlabs"),
+                ("badge", "Product Summit Fellow", "Capital One", ""),
+                ("mic", "Selected Presenter", "AI4ALL Ignite Student Symposium 2026", "")]
 TOOLS = [("python", "Python"), ("typescript", "TypeScript"), ("javascript", "JavaScript"), ("openjdk", "Java"),
          ("react", "React"), ("nextdotjs", "Next.js"), ("fastapi", "FastAPI"), ("supabase", "Supabase"),
          ("postgresql", "Postgres"), ("pytorch", "PyTorch"), ("scikitlearn", "scikit-learn"), ("opencv", "OpenCV"),
@@ -73,35 +85,6 @@ def panel(w, h, t, title):
             f'stroke-width="1.5"/>' + text(title, 24, 45, 34, t["text"], "pixel"))
 
 # ---------- the fox ----------
-RUN_BODY = """
-...................K...K....
-...................OK..OK...
-..................OOOOOOO...
-..WWW.............OOOOOOOO..
-.WWWWW............OOOOKOOO..
-.WWWOOO...........OOOOKOOWWK
-..WOOOOO..........OOWWWWWWW.
-..OOOOOOO.OOOOOOOVVVWWWWW...
-...OOOOOOOOOOOOOOVVVVWW.....
-....OOOOOOOOOOOOOOVVWW......
-......ooOOOOOOOOOOOWWO......
-........OOOOOOOOOOOWOO......
-........ooOWWWWWWOOOO.......
-""".split()
-LEGS = ["""
-......OOo............oOO....
-.....OO................OO...
-....KK..................KK..
-""", """
-........OOo.......oOO.......
-........OO.........OO.......
-........KK.........KK.......
-""", """
-.........OOo....oOO.........
-...........OO..OO...........
-...........KK..KK...........
-"""]
-RUN = [[r.replace('K', 'o') for r in RUN_BODY[:2]] + RUN_BODY[2:] + [r.replace('K', 'o') for r in l.split()] for l in LEGS]
 SIT = """
 ...oo.........oo........
 ...oOO.......OOo........
@@ -188,119 +171,205 @@ def shade(c, k):
     return "#" + "".join(f"{max(0, min(255, int(int(c[i:i+2], 16) * k))):02x}" for i in (1, 3, 5))
 
 def skyline(t, days):
-    """Contribution calendar as a 3D city; the fox runs past it and jumps for stars over the biggest weeks."""
-    W, H, T, X0, Y0, SX, DX, DY = 840, 320, 18, 76, 158, 13.8, -6, 9
-    first = dt.date.fromisoformat(days[0][0])
-    lead = (first.weekday() + 1) % 7
-    cells = [((i + lead) // 7, (i + lead) % 7, d, c) for i, (d, c) in enumerate(days)]
-    weeks = cells[-1][0] + 1
-    SX = min(SX, 742 / weeks)
-    top = max(c for *_, c in cells) or 1
-    total, best = sum(c for *_, c in cells), max(cells, key=lambda c: c[3])
-    b = [panel(W, H, t, f"{total:,} contributions this past year")]
+    """A pixel city: one lot per day, one building per active day, taller for busier days."""
+    W, H, X0, Y0, DX, DY, TALL = 840, 372, 94, 206, -9, 12.5, 124
     nice = lambda d: f"{dt.date.fromisoformat(d):%b} {int(d[-2:])}"
-    b.append(text(f"Busiest day: {nice(best[2])}, {best[3]} contributions", 25, 70, 17, t["muted"]))
-    def bar(w, d, c, colour):
+    total, best = sum(c for _, c in days), max(days, key=lambda d: d[1])
+    top = best[1] or 1
+    lead = (dt.date.fromisoformat(days[0][0]).weekday() + 1) % 7
+    cells = [((i + lead) // 7, (i + lead) % 7, d, c) for i, (d, c) in enumerate(days)]
+    last = cells[-1][0]
+    # quiet months before the first active week are left out so the buildings can be bigger
+    begin = max(0, min(min((w for w, _, _, c in cells if c), default=0) - 1, last - 25))
+    cells = [(w - begin, d, date, c) for w, d, date, c in cells if w >= begin]
+    weeks = last - begin + 1
+    SX = 722 / weeks
+    bw, dx, dy = SX - 4, DX * .8, DY * .8
+    css = ("@keyframes rise{from{transform:scaleY(.25)}}@keyframes wave{0%,7%,100%{opacity:0}2.5%{opacity:.95}}"
+           "@keyframes win{0%,62%,100%{opacity:1}66%,94%{opacity:.12}}@keyframes beacon{50%{opacity:.1}}"
+           "@keyframes tw{50%{opacity:.15}}@keyframes east{to{transform:translateX(960px)}}@keyframes west{to{transform:translateX(-960px)}}"
+           ".r{animation:rise 1.1s cubic-bezier(.2,1.3,.4,1) backwards}.b{animation:beacon 1.6s steps(2) infinite}"
+           ".w{animation:win 7s steps(1) infinite}.g{animation:wave 9s linear infinite}.t{animation:tw 4s infinite}")
+    b = [f'<defs><clipPath id="k"><rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="15"/></clipPath><linearGradient id="n" x2="0" y2="1">'
+         f'<stop stop-color="{t["sky"][0]}"/><stop offset=".62" stop-color="{t["sky"][1]}"/></linearGradient></defs>'
+         f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="16" fill="{t["panel"]}" stroke="{t["edge"]}" stroke-width="1.5"/>'
+         f'<g clip-path="url(#k)"><rect width="{W}" height="{H}" fill="url(#n)"/>']
+    for i in range(34):
+        x, y, z = (i * 211 + 47) % 830, (i * 83 + 9) % 175, 2 + (i % 4 == 0) * 2
+        b.append(f'<rect class="t" style="animation-delay:-{i*.53%4:.2f}s" x="{x}" y="{y}" width="{z}" height="{z}" fill="{t["fleck"]}" opacity=".7"/>')
+    orb = "".join(f"M{540-n*5} {40+k*10}h{n*10}v10h-{n*10}z" for k, n in enumerate([3, 5, 7, 7, 7, 5, 3]))
+    b.append(f'<path fill="{t["orb"]}" d="{orb}"/>')
+    # far-off skyline, scenery only
+    far = "".join(f"M{x} 230V{196 - (x*37//22 % 5)*9}h22V230z" for x in range(0, 840, 22))
+    b.append(f'<path fill="{t["hills"][0]}" opacity=".55" d="{far}"/><path fill="{t["hills"][2]}" d="M0 206H{W}V{H}H0z"/>')
+    b.append(text(f"{total:,} contributions this past year", 24, 45, 34, t["text"], "pixel"))
+    b.append(text(f"Each building is a day. The tallest is {nice(best[0])}, with {best[1]}.", 25, 70, 17, t["text"]))
+    level = lambda c: t["ramp"][min(3, int(4 * math.sqrt(c / top) * .999))]
+    lots, roofs, tallest = [], {}, sorted((c for *_, c in cells), reverse=True)[:4][-1]
+    for w, d, date, c in sorted(cells, key=lambda v: (v[1], v[0])):
         x, y = X0 + w * SX + d * DX, Y0 + d * DY
-        h = 2 if not c else 5 + 82 * math.sqrt(c / top)
-        bw, dx, dy = SX - 2.4, DX * .82, DY * .82
-        p = f"M{x:.1f} {y-h:.1f}h{bw:.1f}l{dx:.1f} {dy:.1f}h-{bw:.1f}z"
-        out = f'<path d="{p}" fill="{shade(colour, 1.12)}"/>'
+        lots.append(f"M{x:.1f} {y:.1f}h{bw:.1f}l{dx:.1f} {dy:.1f}h-{bw:.1f}z")
+    b.append(f'<path fill="{t["lot"]}" d="{"".join(lots)}"/>')
+    for w, d, date, c in sorted(cells, key=lambda v: (v[1], v[0])):
+        if not c:
+            continue
+        x, y, h, k = X0 + w * SX + d * DX, Y0 + d * DY, 9 + (TALL - 9) * math.sqrt(c / top), level(c)
         fx, fy = x + dx, y + dy
-        out += f'<path d="M{fx:.1f} {fy-h:.1f}h{bw:.1f}v{h:.1f}h-{bw:.1f}z" fill="{shade(colour, .84)}"/>'
-        out += f'<path d="M{x+bw:.1f} {y-h:.1f}v{h:.1f}l{dx:.1f} {dy:.1f}v-{h:.1f}z" fill="{shade(colour, .62)}"/>'
-        return out, p
-    level = lambda c: t["flat"] if not c else t["ramp"][min(3, int(4 * math.sqrt(c / top) * .999))]
-    span, start = W + 180, -90
-    when = lambda x: (x - start) / span
-    lane = lambda w: X0 + w * SX + 6 * DX + SX / 2
-    css, byweek = "", {}
-    for w, d, date, c in cells:
-        byweek[w] = byweek.get(w, 0) + c
-    order = sorted(cells, key=lambda c: (c[1], c[0]))
-    glow = {}
-    for w, d, date, c in order:
-        solid, lid = bar(w, d, c, level(c))
-        b.append(solid)
-        if c:
-            glow.setdefault(w, []).append(lid)
-    for w, lids in glow.items():
-        k = when(lane(w)) * 100
-        css += f"@keyframes g{w}{{0%,{k-1:.1f}%{{opacity:0}}{k+.6:.1f}%{{opacity:1}}{k+7:.1f}%,100%{{opacity:0}}}}"
-        b.append(f'<path d="{"".join(lids)}" fill="{t["star"]}" opacity="0" style="animation:g{w} {T}s linear -6s infinite"/>')
+        g = (f'<path d="M{x+bw:.1f} {y-h:.1f}v{h:.1f}l{dx:.1f} {dy:.1f}v-{h:.1f}z" fill="{shade(k, .55)}"/>'
+             f'<path d="M{fx:.1f} {fy-h:.1f}h{bw:.1f}v{h:.1f}h-{bw:.1f}z" fill="{shade(k, .8)}"/>')
+        roof = f"M{x:.1f} {y-h:.1f}h{bw:.1f}l{dx:.1f} {dy:.1f}h-{bw:.1f}z"
+        g += f'<path d="{roof}" fill="{shade(k, 1.15)}"/>'
+        on, off, blink = [], [], []
+        cols = max(2, int((bw - 3) // 6))
+        gap = (bw - cols * 3) / (cols + 1)
+        for r in range(int((h - 5) // 8)):
+            for q in range(cols):
+                n = (w * 31 + d * 17 + r * 13 + q * 7 + w * r * 3 + q * d * 5) % 11
+                pane = f"M{fx+gap+q*(3+gap):.1f} {fy-h+5+r*8:.1f}h3v4h-3z"
+                (blink if n == 0 else on if n < 7 else off).append(pane)
+        g += f'<path fill="{t["star"]}" d="{"".join(on)}"/><path fill="{shade(k, .5)}" d="{"".join(off + blink)}"/>'
+        if blink:
+            g += f'<path class="w" style="animation-delay:-{(w*1.7+d)%7:.1f}s" fill="{t["star"]}" d="{"".join(blink)}"/>'
+        if c >= tallest:
+            mx, my = x + bw / 2 + dx / 2, y - h + dy / 2
+            g += (f'<path fill="{shade(k, .6)}" d="M{mx-1:.1f} {my-15:.1f}h2v15h-2z"/>'
+                  f'<path class="b" fill="#ff5a4d" d="M{mx-2.5:.1f} {my-19:.1f}h5v5h-5z"/>')
+        b.append(f'<g class="r" style="transform-origin:0 {fy:.0f}px;animation-delay:{w*.035:.2f}s">{g}</g>')
+        roofs.setdefault(w, []).append(roof)
+    for w, r in roofs.items():
+        b.append(f'<path class="g" style="animation-delay:{1.6+w*.09:.2f}s" opacity="0" fill="{t["orb"]}" d="{"".join(r)}"/>')
+    # street with traffic
+    b.append(f'<path fill="{t["road"]}" d="M0 326H{W}v26H0z"/><path stroke="{t["star"]}" stroke-width="2" stroke-dasharray="12 12" opacity=".6" d="M0 339H{W}"/>')
+    for x, y, way, dur, paint in ((-60, 329, "east", 13, t["ramp"][3]), (-60, 329, "east", 21, t["ramp"][1]),
+                                  (880, 342, "west", 16, t["star"]), (880, 342, "west", 25, "#e8eef0")):
+        lamp = x + 22 if way == "east" else x - 2
+        b.append(f'<g style="animation:{way} {dur}s linear -{dur*(.2 + dur%4*.17):.1f}s infinite"><path fill="{paint}" d="M{x+4} {y}h12v3h6v5h-22v-5h4z"/>'
+                 f'<path fill="#10222b" d="M{x+3} {y+7}h4v3h-4zM{x+15} {y+7}h4v3h-4z"/><path fill="#fff0bf" d="M{lamp} {y+4}h2v2h-2z"/></g>')
     seen = None
     for w, d, date, c in cells:
-        m = date[5:7]
-        if d == 0 and m != seen:
-            if seen is not None and w < weeks - 1:
-                b.append(text(f"{dt.date.fromisoformat(date):%b}", X0 + w * SX + 6 * DX, 238, 14, t["muted"]))
-            seen = m
-    # lane
-    b.append(f'<path d="M24 303H816" stroke="{t["track"]}" stroke-width="4" stroke-dasharray="4 8"/>')
-    jumps = []
-    for w in sorted(byweek, key=byweek.get, reverse=True):
-        if byweek[w] and all(abs(w - j) >= 7 for j in jumps) and lane(w) < 800:
-            jumps.append(w)
-        if len(jumps) == 5:
-            break
-    hop = {0: 0, 100: 0}
-    for w in jumps:
-        k = when(lane(w)) * 100
-        for off, y in ((-2.6, 0), (-1.8, -17), (-.9, -27), (0, -30), (.9, -27), (1.8, -17), (2.6, 0)):
-            hop[round(k + off, 2)] = y
-        css += f"@keyframes s{w}{{0%,{k-.1:.1f}%{{opacity:1;transform:none}}{k+1.6:.1f}%,97%{{opacity:0;transform:translateY(-26px)}}100%{{opacity:1}}}}"
-        b.append(f'<g style="animation:s{w} {T}s linear -6s infinite">' + star(round(lane(w) + 16, 1), 264, 9, t["star"]) + "</g>")
-    css += "@keyframes hop{" + "".join(f"{k}%{{transform:translateY({y}px)}}" for k, y in sorted(hop.items())) + "}"
-    css += f"@keyframes run{{from{{transform:translateX({start}px)}}to{{transform:translateX({start+span}px)}}}}"
-    css += "@keyframes step{0%,33%{opacity:1}33.4%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.fox{transform:translateX(640px)}.f1,.f2{opacity:0}}"
-    px = 2.6
-    frames = "".join(f'<g class="f{i}" opacity="{int(i==0)}" style="animation:step .42s {(i-3)*.14:.2f}s infinite">{sprite(r, px)}</g>' for i, r in enumerate(RUN))
-    b.append(f'<g class="fox" style="animation:run {T}s linear -6s infinite"><g style="animation:hop {T}s linear -6s infinite">'
-             f'<g transform="translate(-36 {301-16*px:.1f})">{frames}</g></g></g>')
-    return doc(W, H, f"{total} contributions in the past year, drawn as a 3D skyline with a pixel fox running past. Busiest day {best[2]} with {best[3]}.",
-               "".join(b), css)
+        if d == 0 and date[5:7] != seen:
+            if w < weeks - 1 and not (seen is None and int(date[-2:]) > 20):
+                b.append(text(f"{dt.date.fromisoformat(date):%b}", X0 + w * SX + 7 * DX, 317, 14.5, t["sign"]))
+            seen = date[5:7]
+    return doc(W, H, f"{total} contributions in the past year, drawn as a pixel city with one building per active day. Busiest day {best[0]} with {best[1]}.",
+               "".join(b) + "</g>", css)
 
 def stats(t, days):
-    W, H = 410, 300
+    W, H = 840, 132
     counts = [c for _, c in days]
     run = longest = 0
     for c in counts:
         run = run + 1 if c else 0
         longest = max(longest, run)
     last30, active = sum(counts[-30:]), sum(1 for c in counts if c)
-    b = [panel(W, H, t, "By the numbers")]
-    for i, (n, l) in enumerate([(sum(counts), "contributions, past year"), (last30, "in the last 30 days"),
-                                (active, "active days"), (longest, "days, longest streak")]):
-        x, y = 24 + (i % 2) * 190, 124 + (i // 2) * 104
-        b.append(text(f"{n:,}", x, y, 76, [t["accent"], t["ramp"][3]][i in (1, 2)], "pixel") + text(l, x + 1, y + 26, 15, t["muted"]))
-    return doc(W, H, f"{sum(counts)} contributions in the past year, {last30} in the last 30 days, {active} active days, longest streak {longest} days", "".join(b))
+    b = [f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="16" fill="{t["panel"]}" stroke="{t["edge"]}" stroke-width="1.5"/>']
+    for i, (n, one, two) in enumerate([(last30, "contributions in", "the last 30 days"), (active, "active days", "this past year"), (longest, "days in a row,", "longest streak")]):
+        x = 36 + i * 272
+        b.append(text(f"{n:,}", x, 95, 100, t["ramp"][3] if i == 1 else t["accent"], "pixel"))
+        x += width(f"{n:,}", 100, "pixel") + 14
+        b.append(text(one, x, 62, 21, t["text"]) + text(two, x, 90, 21, t["muted"]))
+    return doc(W, H, f"{last30} contributions in the last 30 days, {active} active days, longest streak {longest} days", "".join(b))
 
-def languages(t, langs):
-    W, H = 410, 300
-    total = sum(langs.values()) or 1
-    rows = sorted(langs.items(), key=lambda kv: -kv[1])[:5]
-    b = [panel(W, H, t, "Languages") + text("public repos", 386, 43, 15, t["muted"], anchor="end")]
-    css = "@keyframes grow{from{transform:scaleX(.35)}}.bar{animation:grow 1.1s cubic-bezier(.2,.8,.2,1)}"
-    for i, (n, v) in enumerate(rows):
-        y, share = 88 + i * 42, v / total
-        b.append(text(n, 24, y, 17, t["text"]) + text(f"{share*100:.0f}%", 386, y, 17, t["muted"], anchor="end"))
-        b.append(f'<rect x="24" y="{y+8}" width="362" height="8" fill="{t["track"]}"/>'
-                 f'<rect class="bar" style="transform-origin:24px 0;animation-delay:{i*.08:.2f}s" x="24" y="{y+8}" width="{max(4, 362*v/rows[0][1]):.0f}" height="8" fill="{t["ramp"][3] if i == 0 else t["accent"]}"/>')
-    return doc(W, H, "Languages in public repositories: " + ", ".join(f"{n} {v/total*100:.0f}%" for n, v in rows), "".join(b), css)
+def journey(t, today):
+    """Status comes from the dates, so a role moves from Up next to Now to Completed by itself."""
+    month, groups = today.strftime("%Y-%m"), ([], [], [])
+    for e in JOURNEY:
+        groups[2 if e[3] > month else 0 if e[4] and e[4] < month else 1].append(e)
+    b, css, y, said = [], ("@keyframes pulse{50%{transform:scale(1.3)}}.now{animation:pulse 2.4s ease-in-out infinite;"
+                           "transform-box:fill-box;transform-origin:center}"), 66, []
+    for state, (name, items) in enumerate(zip(("Completed", "Now", "Up next"), groups)):
+        if not items:
+            continue
+        colour = (t["accent"], t["ramp"][3], t["muted"])[state]
+        b.append(text(name, 24, y + 21, 25, colour, "pixel"))
+        x = 24 + width(name, 25, "pixel") + 12
+        b.append(f'<path d="M{x:.0f} {y+14}H386" stroke="{t["track"]}" stroke-width="4" stroke-dasharray="4 4"/>')
+        y += 38
+        for title, org, dates, *_, mark in items:
+            fill = (t["track"], t["ramp"][3], "none")[state]
+            ink = (t["accent"], t["panel"], t["muted"])[state]
+            edge = f'stroke="{t["muted"]}" stroke-width="2" stroke-dasharray="4 4"' if state == 2 else ""
+            b.append(f'<path d="M28 {y}h44v4h4v44h-4v4H28v-4h-4V{y+4}h4z" fill="{fill}" {edge}/>')
+            size = min(29, 44 / width(mark, 1, "pixel"))
+            b.append(text(mark, 50, y + 26 + size * .3, size, ink, "pixel", "middle"))
+            if state == 0:
+                tick = "".join(f"M{68+c*3} {y+42+k*3}h3v6h-3z" for c, k in enumerate((1, 2, 1, 0, -1)))
+                b.append(f'<path d="M64 {y+36}h21v18h-21z" fill="{t["panel"]}"/><path d="{tick}" fill="{t["ramp"][3]}"/>')
+            if state == 1:
+                b.append(star(75, y + 3, 9, t["star"], 'class="now"'))
+            top = y + (15 if dates else 23)
+            b.append(text(title, 92, top, 17.5, t["text"]) + text(org, 92, top + 19, 14.5, t["muted"]))
+            if dates:
+                b.append(text(dates, 92, top + 37, 14.5, colour if state < 2 else t["muted"]))
+            said.append(f"{name}: {title}, {org}" + (f", {dates}" if dates else ""))
+            y += 72
+        y += 4
+    H = JOURNEY_H
+    return doc(410, H, "My journey. " + ". ".join(said), panel(410, H, t, "My Journey") + "".join(b), css)
 
-def timeline(t):
-    W, H = 410, 420
-    b = [panel(W, H, t, "Timeline"), f'<path d="M36 82V{82+4*64}" stroke="{t["track"]}" stroke-width="4"/>']
-    css = "@keyframes pulse{50%{transform:scale(1.35)}}.now{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}"
-    for i, (when, what, where, state) in enumerate(TIMELINE):
-        y = 82 + i * 64
-        if state == 1:
-            b.append(star(36, y, 13, t["star"], 'class="now"'))
-        else:
-            b.append(f'<rect x="29" y="{y-7}" width="14" height="14" fill="{t["accent"] if state == 0 else t["panel"]}" stroke="{t["accent"]}" stroke-width="3"/>')
-        b.append(text(what, 60, y + 3, 18, t["text"]) + text(f"{when} · {where}", 60, y + 23, 14.5, t["muted"]))
-    b.append(text("Achiever · Competition · Activator · Strategic · Learner", 24, 401, 13.6, t["accent"]))
-    return doc(W, H, "Timeline: " + "; ".join(f"{a}, {b_}, {c}" for a, b_, c, _ in TIMELINE) + ". CliftonStrengths: Achiever, Competition, Activator, Strategic, Learner", "".join(b), css)
+ICONS = {"trophy": """
+..GGGGGGGG..
+GGGYGGGGGGGG
+G.GYGGGGGG.G
+G.GYGGGGGG.G
+GGGYGGGGGGGG
+..GGGGGGGG..
+...GGGGGG...
+.....GG.....
+.....GG.....
+...DDDDDD...
+...DDDDDD...
+""", "medal": """
+TTT......TTT
+.TTT....TTT.
+..TTT..TTT..
+...TTTTTT...
+....GGGG....
+..GGGYYGGG..
+..GGYGGGGG..
+..GGYGGGGG..
+..GGGGGGGG..
+...GGGGGG...
+.....GG.....
+""", "badge": """
+.TTTTTTTTTT.
+TTTTTTTTTTTT
+TTTTTGGTTTTT
+TTTTGGGGTTTT
+TTGGGGGGGGTT
+TTTGGGGGGTTT
+TTTGGGGGGTTT
+TTTGGTTGGTTT
+.TTTTTTTTTT.
+...TTTTTT...
+.....TT.....
+""", "mic": """
+....GGGG....
+...GGYGGG...
+...GGYGGG...
+...GGGGGG...
+.T.GGGGGG.T.
+.T.GGGGGG.T.
+.TT.GGGG.TT.
+..TTTTTTTT..
+.....TT.....
+.....TT.....
+...TTTTTT...
+"""}
+
+def achievements(t):
+    W, H = 410, ACH_H
+    b = [panel(W, H, t, "Achievements"), text("6+ hackathons", 386, 43, 15, t["muted"], anchor="end")]
+    css = "@keyframes shine{0%,88%,100%{opacity:0}92%,96%{opacity:1}}.sh{animation:shine 6s infinite}"
+    for i, (icon, what, where, logo) in enumerate(ACHIEVEMENTS):
+        y = 74 + i * 70
+        b.append(f'<path d="M28 {y}h44v4h4v44h-4v4H28v-4h-4V{y+4}h4z" fill="{t["track"]}"/>'
+                 f'<g transform="translate(32 {y+9.5})">{sprite(ICONS[icon].split(), 3)}</g>')
+        b.append(star(73, y + 6, 7, t["star"], f'class="sh" opacity="0" style="animation-delay:{i*.5}s"'))
+        if logo:
+            b.append(f'<path transform="translate(360 {y+13}) scale(1.083)" fill="{t["muted"]}" d="{G["icons"][logo]}"/>')
+        b.append(text(what, 92, y + 23, 17.5, t["text"]) + text(where, 92, y + 43, 14.5, t["muted"]))
+    return doc(W, H, "Achievements: " + "; ".join(f"{a}, {c}" for _, a, c, _ in ACHIEVEMENTS) + "; 6+ hackathons", "".join(b), css)
 
 def toolbox(t):
     W, H = 410, 420
@@ -316,8 +385,7 @@ def toolbox(t):
 QUERY = """query($u:String!,$recent:DateTime!){user(login:$u){
  contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}
  recent:contributionsCollection(from:$recent){commitContributionsByRepository(maxRepositories:20){
-  repository{nameWithOwner url isPrivate} contributions(first:1,orderBy:{field:OCCURRED_AT,direction:DESC}){totalCount nodes{occurredAt}}}}
- repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false){nodes{name languages(first:12){edges{size node{name}}}}}}}"""
+  repository{nameWithOwner url isPrivate} contributions(first:1,orderBy:{field:OCCURRED_AT,direction:DESC}){totalCount nodes{occurredAt}}}}}}"""
 
 def fetch():
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -326,23 +394,21 @@ def fetch():
     res = json.load(urllib.request.urlopen(req, timeout=30))
     if res.get("errors") or not res.get("data", {}).get("user"):
         sys.exit(f"GitHub API error: {res.get('errors')}")
-    u, langs = res["data"]["user"], {}
-    for r in u["repositories"]["nodes"]:
-        if r["name"] not in HIDDEN:
-            for e in r["languages"]["edges"]:
-                langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
+    u = res["data"]["user"]
     recent = [dict(repo=c["repository"]["nameWithOwner"], url=c["repository"]["url"], commits=c["contributions"]["totalCount"],
                    last=c["contributions"]["nodes"][0]["occurredAt"][:10])
               for c in u["recent"]["commitContributionsByRepository"]
               if not c["repository"]["isPrivate"] and c["contributions"]["nodes"] and c["repository"]["nameWithOwner"].split("/")[1] not in HIDDEN]
     days = [[d["date"], d["contributionCount"]] for w in u["contributionsCollection"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
-    return dict(days=days, languages=langs, recent=recent)
+    return dict(days=days, recent=recent)
 
 def main():
     data = json.loads(pathlib.Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else fetch()
+    for old in [*OUT.glob("timeline-*.svg"), *OUT.glob("languages-*.svg")]:  # retired pictures
+        old.unlink()
     for name, t in THEMES.items():
         for pic, svg in dict(header=header(t), skyline=skyline(t, data["days"]), stats=stats(t, data["days"]),
-                             languages=languages(t, data["languages"]), timeline=timeline(t), toolbox=toolbox(t)).items():
+                             journey=journey(t, dt.date.today()), achievements=achievements(t), toolbox=toolbox(t)).items():
             (OUT / f"{pic}-{name}.svg").write_text(svg, encoding="utf-8")
     rows = sorted(data["recent"], key=lambda r: r["last"], reverse=True)[:4]
     if rows:
