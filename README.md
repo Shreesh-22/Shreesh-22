@@ -1,12 +1,12 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="Shreeshkumar Lillyprabhu, with a pixel-art fox watching a gold star"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="Shreeshkumar Lillyprabhu, with a pixel-art fox sitting in front of mountains"></picture>
 
 </div>
 
-I'm the founder of [LabOpen](https://www.labopenai.com), an AI-powered platform that connects students with university research. I study computer science at UTSA, research how people learn machine learning, and have built at 6+ hackathons.
+I study computer science at the UTSA Honors College, research how people learn machine learning, and have built at 6+ hackathons. I'm most interested in AI, software engineering and product.
 
-**[LabOpen](https://www.labopenai.com)** · **[LinkedIn](https://www.linkedin.com/in/shreeshkumar-lillyprabhu/)**
+**[LinkedIn](https://www.linkedin.com/in/shreeshkumar-lillyprabhu/)**
 
 ## Projects
 
@@ -40,6 +40,6 @@ Source: [FloodTriage](https://github.com/Rebootroma/flood-vulnerability) · [Squ
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg"><img src="assets/timeline-light.svg" width="410" alt="Timeline: UT System internship, LabOpen, undergraduate research, Break Through Tech AI, Hilcorp internship, graduation in Spring 2028"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg"><img src="assets/toolbox-light.svg" width="410" alt="Tools: Python, TypeScript, JavaScript, Java, React, Next.js, FastAPI, Supabase, Postgres, PyTorch, scikit-learn, OpenCV, Three.js, Docker, Vercel, Figma"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg"><img src="assets/timeline-light.svg" width="410" alt="Timeline: UT System internship, undergraduate research, Break Through Tech AI, Hilcorp internship, graduation in Spring 2028"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg"><img src="assets/toolbox-light.svg" width="410" alt="Tools: Python, TypeScript, JavaScript, Java, React, Next.js, FastAPI, Supabase, Postgres, PyTorch, scikit-learn, OpenCV, Three.js, Docker, Vercel, Figma"></picture>
 
 </div>

@@ -6,26 +6,26 @@
 import datetime as dt, html, json, math, os, pathlib, re, sys, urllib.request
 
 USER = "Shreesh-22"
+HIDDEN = {USER, "MonsterMunch"}  # repositories left out of the languages and recent commits
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 G = json.loads((OUT / "src/glyphs.json").read_text())
 
 THEMES = {
-    "dark": dict(panel="#160a30", edge="#37206b", text="#f4eeff", muted="#b5a5dc", accent="#a47bff", star="#ffcb3d",
-                 track="#2a1753", flat="#24134a", ramp=["#4b2a9b", "#6f3fe0", "#a052ee", "#f06bb5"],
-                 sky=["#12062e", "#2c0f6b"], waves=["#43149c", "#5a22d6", "#4a55f2", "#27b3b5"], fleck="#cdb8ff"),
-    "light": dict(panel="#fbf9ff", edge="#ddd0f8", text="#24104f", muted="#66558f", accent="#6a22d8", star="#f0a800",
-                  track="#ebe3fb", flat="#dfd3f6", ramp=["#c3a6f7", "#9a66ee", "#7430dc", "#e0489c"],
-                  sky=["#fff0f9", "#e6d9ff"], waves=["#cdb2ff", "#a98af8", "#8199ff", "#6fd3d2"], fleck="#b48cf0"),
+    "dark": dict(panel="#0c1d29", edge="#1f3f51", text="#eef6f4", muted="#9fbac0", accent="#45bfae", star="#ffc24b",
+                 track="#17323f", flat="#142c39", ramp=["#1d6672", "#2a9d8f", "#ef9f45", "#f5752f"],
+                 sky=["#07131f", "#17475f"], hills=["#1c5468", "#174354", "#0f3029"], pine="#0a231f", orb="#fdf0cf", fleck="#d5ecef"),
+    "light": dict(panel="#f7fbfa", edge="#cde1de", text="#12303b", muted="#4c6a72", accent="#13756c", star="#e8a01c",
+                  track="#dcebe8", flat="#d5e6e3", ramp=["#93d0c8", "#3fa99c", "#f2a24e", "#e0621a"],
+                  sky=["#bfe4ef", "#fdeccd"], hills=["#a5d3d3", "#7dbdb5", "#4f9a80"], pine="#2f7561", orb="#ffc65c", fleck="#ffffff"),
 }
-FOX = {"O": "#f58233", "o": "#cf5f1f", "W": "#fff4e2", "K": "#2b1530", "V": "#7a3cf0", "v": "#5a22c4"}
+FOX = {"O": "#f58233", "o": "#cf5f1f", "W": "#fff4e2", "K": "#2b1530", "V": "#1fa897", "v": "#147a6e"}
 
 # ---------- content that is written by hand ----------
-LINES = ["Building LabOpen, a way into research", "Studying how people learn how AI works",
-         "AI, software and product, start to finish", "CS at UTSA Honors College, class of 2028"]
+LINES = ["Computer science at UTSA, class of 2028", "Studying how people learn how AI works",
+         "AI, software and product, start to finish", "6+ hackathons and counting"]
 TIMELINE = [("Fall 2026", "Critical IT Initiatives Intern", "The University of Texas System", 0),
-            ("Now", "Founder, LabOpen", "Connecting students with research", 1),
-            ("Now", "Undergraduate researcher", "Educational AI, Monster Munch City", 1),
+            ("Now", "Undergraduate researcher", "Educational AI", 1),
             ("Jan 2027", "Break Through Tech AI", "January 2027 cohort", 2),
             ("Summer 2027", "Land Systems Technology Intern", "Hilcorp", 2),
             ("Spring 2028", "Computer Science graduate", "UTSA Honors College", 2)]
@@ -57,9 +57,11 @@ def sprite(rows, px):
     return "".join(f'<path fill="{FOX[c]}" d="{"".join(p)}"/>' for c, p in runs.items())
 
 def star(cx, cy, r, fill, extra=""):
-    q = r * .22
-    return (f'<path {extra} fill="{fill}" d="M{cx} {cy-r}Q{cx+q} {cy-q} {cx+r} {cy}Q{cx+q} {cy+q} {cx} {cy+r}'
-            f'Q{cx-q} {cy+q} {cx-r} {cy}Q{cx-q} {cy-q} {cx} {cy-r}z"/>')
+    """A chunky pixel spark."""
+    u = r / 2.5
+    rows = [(-2.5, -.5, 1), (-1.5, -1.5, 3), (-.5, -2.5, 5), (.5, -1.5, 3), (1.5, -.5, 1)]
+    d = "".join(f"M{cx+x*u:.1f} {cy+y*u:.1f}h{n*u:.1f}v{u:.1f}h-{n*u:.1f}z" for y, x, n in rows)
+    return f'<path {extra} fill="{fill}" d="{d}"/>'
 
 def doc(w, h, label, body, css=""):
     css += "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
@@ -142,8 +144,8 @@ TAIL = """
 def header(t):
     W, H = 840, 340
     css = ("@keyframes drift{to{transform:translateX(-420px)}}"
-           "@keyframes twinkle{50%{opacity:.15}}@keyframes blink{0%,94%,100%{opacity:0}95%,99%{opacity:1}}"
-           "@keyframes tail{50%{transform:rotate(9deg)}}@keyframes bob{50%{transform:translateY(-7px)}}"
+           "@keyframes cloud{to{transform:translateX(-840px)}}@keyframes twinkle{50%{opacity:.15}}@keyframes blink{0%,94%,100%{opacity:0}95%,99%{opacity:1}}"
+           "@keyframes tail{50%{transform:rotate(9deg)}}"
            "@keyframes line{0%{opacity:0;transform:translateY(10px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-10px)}}"
            ".tw{animation:twinkle 4s infinite}.tail{animation:tail 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}"
            ".ln{opacity:0;animation:line 16s infinite}.l0{opacity:1}"
@@ -154,18 +156,29 @@ def header(t):
     for i in range(26):
         x, y, s = (i * 197 + 31) % 820, (i * 71 + 13) % 205, 3 + (i % 3 == 0) * 2
         b.append(f'<rect class="tw" style="animation-delay:-{i*.37%4:.2f}s" x="{x}" y="{y}" width="{s}" height="{s}" fill="{t["fleck"]}" opacity=".6"/>')
-    def wave(base, amp, phase, fill, dur):
-        pts = [(x, base + amp * math.sin(x / 420 * 2 * math.pi + phase)) for x in range(0, 1281, 20)]
-        d = f"M0 {H}" + "".join(f"L{x} {y:.1f}" for x, y in pts) + f"V{H}z"
-        return f'<path d="{d}" fill="{fill}" style="animation:drift {dur}s linear infinite"/>'
-    b.append(wave(238, 16, 0, t["waves"][0], 34))
-    b.append(wave(264, 13, 2, t["waves"][1], 26))
-    b.append(f'<path d="M570 170Q640 60 745 66Q655 78 570 170z" fill="{t["fleck"]}" opacity=".7"/>')
-    b.append('<g style="animation:bob 5s ease-in-out infinite">' + star(752, 66, 30, t["star"]) + "</g>")
-    b.append(f'<g transform="translate(626 143)"><g class="tail" style="transform-origin:15% 100%" >{sprite(["."]*10 + TAIL, 6.6)}</g>{sprite(SIT, 6.6)}'
+    U = 10
+    orb = "".join(f"M{752-n*5} {68+k*U-45}h{n*U}v{U}h-{n*U}z" for k, n in enumerate([3, 5, 7, 9, 9, 9, 7, 5, 3]))
+    b.append(f'<path fill="{t["orb"]}" d="{orb}"/>')
+    for x, y, n, dur in ((60, 34, 1, 70), (520, 196, 0, 95)):
+        c = "".join(f"M{x+o+a*U} {y+k*U}h{w*U}v{U}h-{w*U}z" for o in (0, 840) for k, (a, w) in enumerate([(3, 4), (1, 9), (0, 12)]))
+        b.append(f'<path fill="{t["fleck"]}" opacity=".22" d="{c}" style="animation:cloud {dur}s linear infinite"/>')
+    def ridge(base, amp, phase, fill, dur):
+        d = f"M0 {H}"
+        for x in range(0, 1280, U):
+            a = x / 420 * 2 * math.pi
+            y = base - amp * (abs(math.sin(a + phase)) + .5 * math.sin(3 * a + phase) + .5)
+            d += f"V{round(y/U)*U}h{U}"
+        return f'<path d="{d}V{H}z" fill="{fill}" style="animation:drift {dur}s linear infinite"/>'
+    b.append(ridge(290, 34, 0, t["hills"][0], 90))
+    b.append(ridge(306, 22, 1.3, t["hills"][1], 60))
+    def pine(x, y, k):
+        rows = [1, 3, 3, 5, 3, 5, 7]
+        return "".join(f"M{x-n*k/2:g} {y+i*k:g}h{n*k:g}v{k:g}h-{n*k:g}z" for i, n in enumerate(rows)) + f"M{x-k/2:g} {y+7*k:g}h{k:g}v{k*3:g}h-{k:g}z"
+    b.append(f'<path fill="{t["pine"]}" d="' + "".join(pine(x, 298 - 8 * k, k) for x, k in
+             ((40, 7), (92, 5), (150, 6), (236, 5), (330, 6), (384, 4), (470, 5), (560, 7), (606, 4), (806, 6))) + '"/>')
+    b.append(f'<path fill="{t["hills"][2]}" d="M0 {H}V300h120v-10h170v10h210v-10H{W}V{H}z"/>')
+    b.append(f'<g transform="translate(640 145)"><g class="tail" style="transform-origin:15% 100%" >{sprite(["."]*10 + TAIL, 6.6)}</g>{sprite(SIT, 6.6)}'
              f'<g class="lid" style="animation:blink 5s infinite" opacity="0"><path fill="{FOX["O"]}" d="M33 39.6h13.2v9.9H33zM79.2 39.6h13.2v9.9H79.2z"/></g></g>')
-    b.append(wave(292, 9, 4, t["waves"][2], 20))
-    b.append(wave(316, 7, 1, t["waves"][3], 15))
     b.append(text("Shreeshkumar", 44, 100, 104, t["text"], "pixel") + text("Lillyprabhu", 44, 168, 104, t["accent"], "pixel"))
     for i, l in enumerate(LINES):
         b.append(f'<g class="ln l{i}" style="animation-delay:{i*4-.5}s">' + text(l, 46, 214, 26, t["text"]) + "</g>")
@@ -277,10 +290,10 @@ def languages(t, langs):
 
 def timeline(t):
     W, H = 410, 420
-    b = [panel(W, H, t, "Timeline"), f'<path d="M36 82V{82+5*53}" stroke="{t["track"]}" stroke-width="4"/>']
+    b = [panel(W, H, t, "Timeline"), f'<path d="M36 82V{82+4*64}" stroke="{t["track"]}" stroke-width="4"/>']
     css = "@keyframes pulse{50%{transform:scale(1.35)}}.now{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}"
     for i, (when, what, where, state) in enumerate(TIMELINE):
-        y = 82 + i * 53
+        y = 82 + i * 64
         if state == 1:
             b.append(star(36, y, 13, t["star"], 'class="now"'))
         else:
@@ -315,13 +328,13 @@ def fetch():
         sys.exit(f"GitHub API error: {res.get('errors')}")
     u, langs = res["data"]["user"], {}
     for r in u["repositories"]["nodes"]:
-        if r["name"] != USER:
+        if r["name"] not in HIDDEN:
             for e in r["languages"]["edges"]:
                 langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
     recent = [dict(repo=c["repository"]["nameWithOwner"], url=c["repository"]["url"], commits=c["contributions"]["totalCount"],
                    last=c["contributions"]["nodes"][0]["occurredAt"][:10])
               for c in u["recent"]["commitContributionsByRepository"]
-              if not c["repository"]["isPrivate"] and c["contributions"]["nodes"] and c["repository"]["nameWithOwner"] != f"{USER}/{USER}"]
+              if not c["repository"]["isPrivate"] and c["contributions"]["nodes"] and c["repository"]["nameWithOwner"].split("/")[1] not in HIDDEN]
     days = [[d["date"], d["contributionCount"]] for w in u["contributionsCollection"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
     return dict(days=days, languages=langs, recent=recent)
 
