@@ -12,12 +12,11 @@ I'm the founder of [LabOpen](https://www.labopenai.com), an AI-powered platform 
 
 <div align="center">
 
-<a href="https://monster-munch-six.vercel.app"><img src="assets/card-monster-munch.svg" width="410" alt="Monster Munch City: a game that teaches how machine learning works"></a>
 <a href="https://floodtriage.vercel.app"><img src="assets/card-floodtriage.svg" width="410" alt="FloodTriage: checks aerial photos for flooding and plans routes around it"></a> <a href="https://github.com/syedkazmi14/squeek"><img src="assets/card-squeek.svg" width="410" alt="Squeek: a scam-spotting companion for older adults"></a>
 
 </div>
 
-Source: [Monster Munch City](https://github.com/Shreesh-22/MonsterMunch) · [FloodTriage](https://github.com/Rebootroma/flood-vulnerability) · [Squeek](https://github.com/syedkazmi14/squeek)
+Source: [FloodTriage](https://github.com/Rebootroma/flood-vulnerability) · [Squeek](https://github.com/syedkazmi14/squeek)
 
 ## Activity
 
@@ -34,7 +33,6 @@ Source: [Monster Munch City](https://github.com/Shreesh-22/MonsterMunch) · [Flo
 <!-- recent:start -->
 - [Rebootroma/flood-vulnerability](https://github.com/Rebootroma/flood-vulnerability): 25 commits, latest Nov 13
 - [jonathan-prabakar/cruzejourney](https://github.com/jonathan-prabakar/cruzejourney): 10 commits, latest Oct 31
-- [Shreesh-22/MonsterMunch](https://github.com/Shreesh-22/MonsterMunch): 39 commits, latest Oct 25
 - [syedkazmi14/squeek](https://github.com/syedkazmi14/squeek): 6 commits, latest Oct 4
 <!-- recent:end -->
 
