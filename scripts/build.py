@@ -10,6 +10,7 @@ HIDDEN = {USER, "MonsterMunch"}  # repositories left out of recent commits
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 G = json.loads((OUT / "src/glyphs.json").read_text())
+LOGOS = json.loads((OUT / "src/logos.json").read_text())  # each organization's own site icon
 
 THEMES = {
     "dark": dict(panel="#0c1d29", edge="#1f3f51", text="#eef6f4", muted="#9fbac0", accent="#45bfae", star="#ffc24b",
@@ -26,21 +27,20 @@ JOURNEY_H, ACH_H = 850, 424  # beside each other: achievements plus toolbox are 
 # ---------- content that is written by hand ----------
 LINES = ["Computer science at UTSA, class of 2028", "Studying how people learn how AI works",
          "AI, software and product, start to finish", "6+ hackathons and counting"]
-# title, organization, dates as shown, first month, last month ("" = open-ended), tile initials
-JOURNEY = [("Undergraduate Research Assistant", "UTSA", "May – Jul 2025", "2025-05", "2025-07", "UTSA"),
-           ("Software & Data Engineering Intern", "NeuralSeek", "Aug – Dec 2025", "2025-08", "2025-12", "NS"),
-           ("AI/ML Research Fellow", "AI4ALL Ignite", "Jun – Nov 2026", "2026-06", "2026-11", "AI4"),
-           ("Undergraduate Research Assistant", "UTSA", "", "", "", "UTSA"),
-           ("Co-Founder & Developer", "LabOpen", "Since 2026", "", "", "LO"),
-           ("Critical IT Initiatives Intern", "Office of the CIO, UT System", "Oct – Dec 2026", "2026-10", "2026-12", "UT"),
-           ("AI Fellow", "Break Through Tech AI", "Jan – Jun 2027", "2027-01", "2027-06", "BTT"),
-           ("Information Technology Intern", "Hilcorp", "May – Aug 2027", "2027-05", "2027-08", "HIL"),
-           ("B.S. Computer Science", "UTSA Honors College, Data Science Track", "Minor in Business, expected May 2028", "2028-05", "2028-05", "UTSA")]
+# title, organization, dates as shown, first month, last month ("" = open-ended), logo
+JOURNEY = [("Undergraduate Research Assistant", "UTSA", "May – Jul 2025", "2025-05", "2025-07", "utsa"),
+           ("Software & Data Engineering Intern", "NeuralSeek", "Aug – Dec 2025", "2025-08", "2025-12", "neuralseek"),
+           ("AI/ML Research Fellow", "AI4ALL Ignite", "Jun – Nov 2026", "2026-06", "2026-11", "ai4all"),
+           ("Co-Founder & Developer", "LabOpen", "Since 2026", "", "", "labopen"),
+           ("Critical IT Initiatives Intern", "Office of the CIO, UT System", "Oct – Dec 2026", "2026-10", "2026-12", "utsystem"),
+           ("AI Fellow", "Break Through Tech AI", "Jan – Jun 2027", "2027-01", "2027-06", "btt"),
+           ("Information Technology Intern", "Hilcorp", "May – Aug 2027", "2027-05", "2027-08", "hilcorp"),
+           ("B.S. Computer Science", "UTSA Honors College, Data Science Track", "Minor in Business, expected May 2028", "2028-05", "2028-05", "utsa")]
 ACHIEVEMENTS = [("trophy", "1st Place, Goldman Sachs Track", "HackRice 15", "goldmansachs"),
                 ("trophy", "Overall 1st Place", "UTSA MLH Hackathon", "majorleaguehacking"),
                 ("medal", "Best Use of ElevenLabs", "RowdyHacks XII", "elevenlabs"),
-                ("badge", "Product Summit Fellow", "Capital One", ""),
-                ("mic", "Selected Presenter", "AI4ALL Ignite Student Symposium 2026", "")]
+                ("badge", "Product Summit Fellow", "Capital One", "capitalone"),
+                ("mic", "Selected Presenter", "AI4ALL Ignite Student Symposium", "ai4all")]
 TOOLS = [("python", "Python"), ("typescript", "TypeScript"), ("javascript", "JavaScript"), ("openjdk", "Java"),
          ("react", "React"), ("nextdotjs", "Next.js"), ("fastapi", "FastAPI"), ("supabase", "Supabase"),
          ("postgresql", "Postgres"), ("pytorch", "PyTorch"), ("scikitlearn", "scikit-learn"), ("opencv", "OpenCV"),
@@ -270,6 +270,9 @@ def stats(t, days):
         b.append(text(one, x, 62, 21, t["text"]) + text(two, x, 90, 21, t["muted"]))
     return doc(W, H, f"{last30} contributions in the last 30 days, {active} active days, longest streak {longest} days", "".join(b))
 
+def picture(name, x, y, size):
+    return f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/png;base64,{LOGOS[name]}"/>'
+
 def journey(t, today):
     """Status comes from the dates, so a role moves from Up next to Now to Completed by itself."""
     month, groups = today.strftime("%Y-%m"), ([], [], [])
@@ -286,12 +289,9 @@ def journey(t, today):
         b.append(f'<path d="M{x:.0f} {y+14}H386" stroke="{t["track"]}" stroke-width="4" stroke-dasharray="4 4"/>')
         y += 38
         for title, org, dates, *_, mark in items:
-            fill = (t["track"], t["ramp"][3], "none")[state]
-            ink = (t["accent"], t["panel"], t["muted"])[state]
-            edge = f'stroke="{t["muted"]}" stroke-width="2" stroke-dasharray="4 4"' if state == 2 else ""
-            b.append(f'<path d="M28 {y}h44v4h4v44h-4v4H28v-4h-4V{y+4}h4z" fill="{fill}" {edge}/>')
-            size = min(29, 44 / width(mark, 1, "pixel"))
-            b.append(text(mark, 50, y + 26 + size * .3, size, ink, "pixel", "middle"))
+            edge = (f'stroke="{t["edge"]}"', f'stroke="{t["ramp"][3]}"', f'stroke="{t["muted"]}" stroke-dasharray="4 4"')[state]
+            b.append(f'<path d="M28 {y}h44v4h4v44h-4v4H28v-4h-4V{y+4}h4z" fill="#fff" stroke-width="{3 if state == 1 else 2}" {edge}/>'
+                     + picture(mark, 31, y + 7, 38))
             if state == 0:
                 tick = "".join(f"M{68+c*3} {y+42+k*3}h3v6h-3z" for c, k in enumerate((1, 2, 1, 0, -1)))
                 b.append(f'<path d="M64 {y+36}h21v18h-21z" fill="{t["panel"]}"/><path d="{tick}" fill="{t["ramp"][3]}"/>')
@@ -302,7 +302,7 @@ def journey(t, today):
             if dates:
                 b.append(text(dates, 92, top + 37, 14.5, colour if state < 2 else t["muted"]))
             said.append(f"{name}: {title}, {org}" + (f", {dates}" if dates else ""))
-            y += 72
+            y += 81
         y += 4
     H = JOURNEY_H
     return doc(410, H, "My journey. " + ". ".join(said), panel(410, H, t, "My Journey") + "".join(b), css)
@@ -366,7 +366,9 @@ def achievements(t):
         b.append(f'<path d="M28 {y}h44v4h4v44h-4v4H28v-4h-4V{y+4}h4z" fill="{t["track"]}"/>'
                  f'<g transform="translate(32 {y+9.5})">{sprite(ICONS[icon].split(), 3)}</g>')
         b.append(star(73, y + 6, 7, t["star"], f'class="sh" opacity="0" style="animation-delay:{i*.5}s"'))
-        if logo:
+        if logo in LOGOS:
+            b.append(f'<rect x="358" y="{y+11}" width="30" height="30" rx="5" fill="#fff"/>' + picture(logo, 361, y + 14, 24))
+        elif logo:
             b.append(f'<path transform="translate(360 {y+13}) scale(1.083)" fill="{t["muted"]}" d="{G["icons"][logo]}"/>')
         b.append(text(what, 92, y + 23, 17.5, t["text"]) + text(where, 92, y + 43, 14.5, t["muted"]))
     return doc(W, H, "Achievements: " + "; ".join(f"{a}, {c}" for _, a, c, _ in ACHIEVEMENTS) + "; 6+ hackathons", "".join(b), css)
