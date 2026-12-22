@@ -38,8 +38,8 @@ Source: [FloodTriage](https://github.com/Rebootroma/flood-vulnerability) · [Squ
 
 ## Background
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg"><img src="assets/journey-light.svg" width="410" align="left" alt="My journey: research at UTSA, NeuralSeek, AI4ALL Ignite, UT System and LabOpen, then Break Through Tech AI, Hilcorp and graduation in May 2028"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/achievements-dark.svg"><img src="assets/achievements-light.svg" width="410" alt="Achievements: 1st Place Goldman Sachs Track at HackRice 15, Overall 1st Place at UTSA MLH Hackathon, Best Use of ElevenLabs at RowdyHacks XII, Capital One Product Summit Fellow, Selected Presenter at the AI4ALL Ignite Student Symposium"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg"><img src="assets/toolbox-light.svg" width="410" alt="Tools: Python, TypeScript, JavaScript, Java, React, Next.js, FastAPI, Supabase, Postgres, PyTorch, scikit-learn, OpenCV, Three.js, Docker, Vercel, Figma"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg"><img src="assets/journey-light.svg" width="400" align="left" alt="My journey: research at UTSA, NeuralSeek, AI4ALL Ignite, UT System and LabOpen, then Break Through Tech AI, Hilcorp and graduation in May 2028"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/achievements-dark.svg"><img src="assets/achievements-light.svg" width="400" alt="Achievements: 1st Place Goldman Sachs Track at HackRice 15, Overall 1st Place at UTSA MLH Hackathon, Best Use of ElevenLabs at RowdyHacks XII, Capital One Product Summit Fellow, Selected Presenter at the AI4ALL Ignite Student Symposium"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg"><img src="assets/toolbox-light.svg" width="400" alt="Tools: Python, TypeScript, JavaScript, Java, React, Next.js, FastAPI, Supabase, Postgres, PyTorch, scikit-learn, OpenCV, Three.js, Docker, Vercel, Figma"></picture>
 
 <br clear="all">
