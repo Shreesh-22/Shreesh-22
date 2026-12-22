@@ -12,7 +12,7 @@ I'm the founder of [LabOpen](https://www.labopenai.com), an AI-powered platform 
 
 <div align="center">
 
-<a href="https://www.labopenai.com"><img src="assets/card-labopen.svg" width="410" alt="LabOpen: matches students with university research"></a> <a href="https://monster-munch-six.vercel.app"><img src="assets/card-monster-munch.svg" width="410" alt="Monster Munch City: a game that teaches how machine learning works"></a>
+<a href="https://monster-munch-six.vercel.app"><img src="assets/card-monster-munch.svg" width="410" alt="Monster Munch City: a game that teaches how machine learning works"></a>
 <a href="https://floodtriage.vercel.app"><img src="assets/card-floodtriage.svg" width="410" alt="FloodTriage: checks aerial photos for flooding and plans routes around it"></a> <a href="https://github.com/syedkazmi14/squeek"><img src="assets/card-squeek.svg" width="410" alt="Squeek: a scam-spotting companion for older adults"></a>
 
 </div>
