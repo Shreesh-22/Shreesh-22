@@ -33,7 +33,8 @@ Source: [Monster Munch City](https://github.com/Shreesh-22/MonsterMunch) · [Flo
 
 <!-- recent:start -->
 - [Rebootroma/flood-vulnerability](https://github.com/Rebootroma/flood-vulnerability): 25 commits, latest Nov 13
-- [Shreesh-22/MonsterMunch](https://github.com/Shreesh-22/MonsterMunch): 40 commits, latest Oct 25
+- [jonathan-prabakar/cruzejourney](https://github.com/jonathan-prabakar/cruzejourney): 10 commits, latest Oct 31
+- [Shreesh-22/MonsterMunch](https://github.com/Shreesh-22/MonsterMunch): 39 commits, latest Oct 25
 - [syedkazmi14/squeek](https://github.com/syedkazmi14/squeek): 6 commits, latest Oct 4
 <!-- recent:end -->
 
