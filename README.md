@@ -31,9 +31,10 @@ Source: [FloodTriage](https://github.com/Rebootroma/flood-vulnerability) · [Squ
 **Recent public commits**
 
 <!-- recent:start -->
+- [Shreesh-22/NeuroPhase](https://github.com/Shreesh-22/NeuroPhase): 1 commit, latest Dec 24
+- [Shreesh-22/ThermoForge](https://github.com/Shreesh-22/ThermoForge): 1 commit, latest Dec 24
 - [Rebootroma/flood-vulnerability](https://github.com/Rebootroma/flood-vulnerability): 25 commits, latest Nov 13
 - [jonathan-prabakar/cruzejourney](https://github.com/jonathan-prabakar/cruzejourney): 10 commits, latest Oct 31
-- [syedkazmi14/squeek](https://github.com/syedkazmi14/squeek): 6 commits, latest Oct 4
 <!-- recent:end -->
 
 ## Background
